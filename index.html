@@ -79,26 +79,27 @@
       background: #f7f3eb;
     }
     .seal-btn {
-	  position: absolute;
-	  left: 51.3%;
-	  top: 44%;
-	  transform: translate(-50%, -50%);
-	  width: 60px;
-	  height: 60px;
-	  border-radius: 50%;
-	  border: 1px solid rgba(152, 115, 54, 0.35);
-	  background:
-		radial-gradient(circle at 22% 20%, rgba(248, 236, 214, 0.96) 0%, rgba(235, 214, 182, 0.92) 48%, rgba(203, 173, 134, 0.94) 100%),
-		linear-gradient(135deg, rgba(183, 118, 56, 0.35), rgba(226, 206, 178, 0.1) 55%, rgba(164, 124, 76, 0.35));
-	  color: var(--emerald);
-	  font-family: 'Cormorant Garamond', serif;
-	  font-size: 1.65rem;
-	  font-weight: 600;
-	  letter-spacing: 1px;
-	  cursor: pointer;
-	  box-shadow: 0 6px 16px rgba(58, 39, 12, 0.16), inset 0 1px 4px rgba(255, 250, 240, 0.7);
-	  transition: transform 0.2s ease;
-	}
+      position: absolute;
+      left: 51.3%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid rgba(152, 115, 54, 0.35);
+      background:
+        radial-gradient(circle at 22% 20%, rgba(248, 236, 214, 0.96) 0%, rgba(235, 214, 182, 0.92) 48%, rgba(203, 173, 134, 0.94) 100%),
+        linear-gradient(135deg, rgba(183, 118, 56, 0.35), rgba(226, 206, 178, 0.1) 55%, rgba(164, 124, 76, 0.35));
+      backdrop-filter: blur(1px);
+      color: var(--emerald);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(58, 39, 12, 0.16), inset 0 1px 4px rgba(255, 250, 240, 0.7);
+      transition: transform 0.2s ease;
+    }
     .seal-btn:hover { transform: translate(-50%, -50%) scale(1.05); }
     .gate-caption {
       margin-top: 14px;
@@ -278,6 +279,7 @@
       color: var(--ink);
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .guest-hint { font-size: 0.82rem; color: var(--emerald); min-height: 18px; }
     .notice { margin-top: 10px; font-size: 0.86rem; padding: 10px; border-radius: 4px; display: none; }
     .notice.ok { display: block; background: rgba(29, 87, 64, 0.12); color: var(--emerald); }
     .notice.err { display: block; background: rgba(164, 74, 46, 0.12); color: var(--terracota); }
@@ -360,8 +362,11 @@
         <h2 class="serif-title">Raspadinha surpresa</h2>
         <div class="scratch-frame">
           <div>
-            <p class="serif-italic" style="color:#fff8ea;font-size:1.35rem;">
-              "Felizes os que temem o Senhor e trilhas seus caminhos." Salmo 127(128) Obrigado pela sua presença!
+            <p class="serif-italic" style="color:#fff8ea;font-size:1.25rem;line-height:1.45;">
+              “Como o sol que se levanta nas alturas do Senhor, assim o encanto da boa esposa na casa bem-ordenada.”
+            </p>
+            <p class="copy" style="color:rgba(255,248,234,0.82);font-size:0.78rem;margin-top:8px;">
+              Eclesiástico — Liturgia do Casamento
             </p>
           </div>
           <canvas id="scratch"></canvas>
@@ -374,13 +379,13 @@
         <h2 class="serif-title">Nosso ensaio</h2>
         <div class="collage">
           <div class="frame tall">
-            <img src="./assets/casal-1.jpg" alt="Ensaio Lívia e César" onerror="this.outerHTML='<span class=placeholder-txt>assets/casal-1.jpg</span>'" />
+            <img id="foto1" src="./assets/casal-1.jpg" alt="Ensaio Lívia e César" />
           </div>
           <div class="frame">
-            <img src="./assets/casal-2.jpg" alt="Ensaio Lívia e César" onerror="this.outerHTML='<span class=placeholder-txt>assets/casal-2.jpg</span>'" />
+            <img id="foto2" src="./assets/casal-2.jpg" alt="Ensaio Lívia e César" />
           </div>
           <div class="frame">
-            <img src="./assets/casal-3.jpg" alt="Ensaio Lívia e César" onerror="this.outerHTML='<span class=placeholder-txt>assets/casal-3.jpg</span>'" />
+            <img id="foto3" src="./assets/casal-3.jpg" alt="Ensaio Lívia e César" />
           </div>
         </div>
       </section>
@@ -390,7 +395,8 @@
         <p class="eyebrow">Confirmação de presença</p>
         <h2 class="serif-title">Confirme sua presença</h2>
         <form id="rsvpForm">
-          <input id="nome" type="text" required placeholder="Seu nome completo" />
+          <input id="nome" type="text" required placeholder="Seu nome ou família (ex.: Elaine + Kiko)" />
+          <div id="guestHint" class="guest-hint"></div>
           <select id="presenca" required>
             <option value="Confirmado">Sim, estarei na cerimônia</option>
             <option value="Não poderá ir">Não poderei comparecer</option>
@@ -401,7 +407,7 @@
           </div>
           <input id="telefone" type="tel" placeholder="WhatsApp (opcional)" />
           <textarea id="recado" rows="2" placeholder="Mural de recados para o casal"></textarea>
-          <button class="btn btn-fill" type="submit">Confirmar presença</button>
+          <button id="submitBtn" class="btn btn-fill" type="submit">Confirmar presença</button>
         </form>
         <div id="rsvpNotice" class="notice"></div>
       </section>
@@ -454,7 +460,24 @@
 
   <script>
     // Cole aqui a URL /exec do seu Google Apps Script
-    const SCRIPT_URL = '';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6QZmjt9_vpy5p2w2XmDSq5cc5n1K1RXm2uyGSOMNiOkwtgWkZ5oSnxK362VHvzw4lhg/exec';
+    // Opcional: preencha sua chave Pix para copiar ao escolher um presente
+    const PIX_KEY = '(61)98661-9713';
+
+    // Fallback seguro para fotos ausentes em ./assets/
+    [
+      ['foto1', 'assets/casal-1.jpg'],
+      ['foto2', 'assets/casal-2.jpg'],
+      ['foto3', 'assets/casal-3.jpg']
+    ].forEach(([id, label]) => {
+      const img = document.getElementById(id);
+      img.addEventListener('error', () => {
+        const span = document.createElement('span');
+        span.className = 'placeholder-txt';
+        span.textContent = label;
+        img.replaceWith(span);
+      }, { once: true });
+    });
 
     const gate = document.getElementById('gate');
     document.getElementById('sealBtn').addEventListener('click', () => {
@@ -519,6 +542,9 @@
 
     const presenca = document.getElementById('presenca');
     const guestsBox = document.getElementById('guestsBox');
+    const guestHint = document.getElementById('guestHint');
+    const adultosInput = document.getElementById('adultos');
+
     presenca.addEventListener('change', () => {
       guestsBox.style.display = presenca.value === 'Confirmado' ? 'grid' : 'none';
     });
@@ -526,40 +552,79 @@
     document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const notice = document.getElementById('rsvpNotice');
+      const submitBtn = document.getElementById('submitBtn');
       notice.className = 'notice';
+      guestHint.textContent = '';
+
+      const nome = document.getElementById('nome').value.trim();
       const going = presenca.value === 'Confirmado';
-      const payload = {
-        nome: document.getElementById('nome').value.trim(),
-        presenca: presenca.value,
-        adultos: going ? Number(document.getElementById('adultos').value || 1) : 0,
-        criancas: going ? Number(document.getElementById('criancas').value || 0) : 0,
-        telefone: document.getElementById('telefone').value.trim(),
-        recado: document.getElementById('recado').value.trim()
-      };
+
+      if (!SCRIPT_URL) {
+        notice.textContent = 'Modo teste: adicione a URL /exec do Google Apps Script em SCRIPT_URL.';
+        notice.classList.add('ok');
+        return;
+      }
+
+      submitBtn.disabled = true;
       try {
-        if (SCRIPT_URL) {
-          await fetch(SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
+        // 1. Valida o nome na aba Convidados
+        const checkRes = await fetch(`${SCRIPT_URL}?action=check&nome=${encodeURIComponent(nome)}`);
+        const checkData = await checkRes.json();
+
+        if (!checkData.found) {
+          notice.textContent = 'Esse nome não consta na lista de convidados aprovados. Confira a grafia ou fale com os noivos.';
+          notice.classList.add('err');
+          return;
         }
-        notice.textContent = SCRIPT_URL
-          ? 'Confirmação enviada com sucesso!'
-          : 'Modo teste: adicione a URL /exec do Apps Script em SCRIPT_URL.';
+
+        const maxGrupo = Number(checkData.totalGrupo || 15);
+        const adultosVal = going ? Math.min(Number(adultosInput.value || 1), maxGrupo) : 0;
+        guestHint.textContent = `Grupo encontrado: ${checkData.grupo} (limite: ${maxGrupo})`;
+
+        // 2. Grava na aba RSVP
+        const payload = {
+          nome: nome,
+          grupo: checkData.grupo,
+          presenca: presenca.value,
+          adultos: adultosVal,
+          criancas: going ? Number(document.getElementById('criancas').value || 0) : 0,
+          telefone: document.getElementById('telefone').value.trim(),
+          recado: document.getElementById('recado').value.trim()
+        };
+
+        const postRes = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const postData = await postRes.json();
+
+        if (!postData.ok) {
+          notice.textContent = postData.message || 'Não foi possível confirmar.';
+          notice.classList.add('err');
+          return;
+        }
+
+        notice.textContent = `Presença confirmada para ${postData.grupo || checkData.grupo}!`;
         notice.classList.add('ok');
         e.target.reset();
         guestsBox.style.display = 'grid';
       } catch {
-        notice.textContent = 'Não foi possível enviar agora.';
+        notice.textContent = 'Erro ao validar ou enviar. Confira a implantação do Apps Script.';
         notice.classList.add('err');
+      } finally {
+        submitBtn.disabled = false;
       }
     });
 
-    function selectGift(label) {
+    async function selectGift(label) {
       const box = document.getElementById('giftNotice');
-      box.textContent = `Selecionado: ${label}. Adicione sua chave Pix ou link de loja antes de publicar.`;
+      if (PIX_KEY) {
+        try { await navigator.clipboard.writeText(PIX_KEY); } catch {}
+        box.textContent = `Selecionado: ${label}. Chave Pix copiada: ${PIX_KEY}`;
+      } else {
+        box.textContent = `Selecionado: ${label}. Preencha PIX_KEY no código antes de divulgar.`;
+      }
       box.className = 'notice ok';
     }
   </script>
