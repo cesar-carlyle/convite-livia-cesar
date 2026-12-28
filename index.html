@@ -549,7 +549,6 @@
       guestsBox.style.display = presenca.value === 'Confirmado' ? 'grid' : 'none';
     });
 
-    // Validação via JSONP (evita bloqueio de CORS no GET quando o Apps Script não suporta callback)
     function checkGuestJsonp_(nome) {
       return new Promise((resolve) => {
         const cbName = 'rsvpCb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
@@ -557,7 +556,7 @@
         const timer = setTimeout(() => {
           cleanup();
           resolve(null);
-        }, 4500);
+        }, 5000);
 
         function cleanup() {
           clearTimeout(timer);
@@ -597,23 +596,25 @@
 
       submitBtn.disabled = true;
       try {
-        let grupoOficial = nome;
-        let maxGrupo = 15;
-
-        // 1. Valida via JSONP; se o Apps Script não tiver callback, segue para o POST validar no servidor
         const checkData = await checkGuestJsonp_(nome);
-        if (checkData && checkData.found === false) {
+        if (!checkData || checkData.ok === false) {
+          notice.textContent = (checkData && checkData.error)
+            ? `Erro na validação: ${checkData.error}`
+            : 'Não foi possível validar a lista agora. Confira a implantação (Nova versão / Qualquer pessoa) e o SCRIPT_URL.';
+          notice.classList.add('err');
+          return;
+        }
+
+        if (!checkData.found) {
           notice.textContent = 'Esse nome não consta na lista de convidados aprovados. Confira a grafia ou fale com os noivos.';
           notice.classList.add('err');
           return;
         }
-        if (checkData && checkData.grupo) {
-          grupoOficial = checkData.grupo;
-          maxGrupo = Number(checkData.totalGrupo || maxGrupo);
-          guestHint.textContent = `Grupo encontrado: ${grupoOficial} (limite: ${maxGrupo})`;
-        }
 
-        // 2. Grava na aba RSVP via no-cors (o Código.gs valida novamente no servidor)
+        const grupoOficial = checkData.grupo || nome;
+        const maxGrupo = Number(checkData.totalGrupo || 15);
+        guestHint.textContent = `Grupo encontrado: ${grupoOficial} (limite: ${maxGrupo})`;
+
         const adultosVal = going ? Math.min(Number(adultosInput.value || 1), maxGrupo) : 0;
         const payload = {
           nome,
