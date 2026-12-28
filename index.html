@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convite de Casamento — Lívia &amp; César</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --card: #fffdf9;
+      --terracota: #a94e32;
+      --emerald: #1f5c43;
+      --emerald-dark: #164431;
+      --gold: #c6a15b;
+      --ink: #2f2a26;
+      --muted: #6c625a;
+      --border: rgba(198, 161, 91, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(169, 78, 50, 0.08), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(31, 92, 67, 0.09), transparent 45%),
+        var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 48px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    /* Tela de envelope inicial */
+    .envelope-screen {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 48px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(47, 42, 38, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-screen::before,
+    .envelope-screen::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .envelope-screen::before { top: -40px; left: -40px; background: var(--terracota); }
+    .envelope-screen::after { bottom: -40px; right: -40px; background: var(--emerald); }
+
+    .monogram {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      color: var(--emerald);
+      background: linear-gradient(145deg, #fffdf9, #f4ece0);
+    }
+
+    .monogram .amp {
+      color: var(--gold);
+      font-style: italic;
+      font-size: 1.8rem;
+      margin: 0 2px;
+    }
+
+    .monogram .c { color: var(--terracota); }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .couple-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.1rem;
+      color: var(--terracota);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .date-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(31, 92, 67, 0.22);
+    }
+
+    .btn-primary:hover { background: var(--emerald-dark); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--emerald);
+      border: 1px solid var(--emerald);
+    }
+
+    .btn-terracota {
+      background: var(--terracota);
+      color: #fff;
+    }
+
+    /* Convite aberto */
+    .invite-content {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      animation: fadeUp 0.55s ease forwards;
+    }
+
+    .invite-content.show { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(47, 42, 38, 0.06);
+    }
+
+    .divider {
+      width: 64px;
+      height: 1px;
+      background: var(--gold);
+      margin: 16px auto;
+    }
+
+    .lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: var(--emerald);
+      font-weight: 600;
+      margin: 6px 0 4px;
+    }
+
+    .event-meta {
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .cd-box {
+      background: #f5efe6;
+      border: 1px solid rgba(198, 161, 91, 0.35);
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--terracota);
+      line-height: 1;
+    }
+
+    .cd-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Formulário RSVP */
+    form { text-align: left; margin-top: 14px; display: flex; flex-direction: column; gap: 13px; }
+    label { font-size: 0.85rem; font-weight: 500; color: var(--ink); display: block; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d9cfc2;
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(31, 92, 67, 0.12);
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .status {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+      text-align: center;
+    }
+    .status.ok { display: block; background: rgba(31, 92, 67, 0.1); color: var(--emerald-dark); }
+    .status.err { display: block; background: rgba(169, 78, 50, 0.12); color: var(--terracota); }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <!-- Capa / Envelope -->
+    <section id="envelope" class="envelope-screen">
+      <div class="monogram">L<span class="amp">&amp;</span><span class="c">C</span></div>
+      <p class="subtitle">Convite de Casamento Religioso</p>
+      <h1 class="couple-title">Lívia &amp; César</h1>
+      <p class="date-line">02 de abril de 2027 • 19h</p>
+      <button id="openBtn" class="btn btn-primary" type="button">Abrir convite</button>
+    </section>
+
+    <!-- Conteúdo do convite -->
+    <section id="invite" class="invite-content">
+      <article class="card">
+        <div class="monogram" style="width:88px;height:88px;font-size:1.7rem;margin-bottom:14px;">
+          L<span class="amp" style="font-size:1.4rem;">&amp;</span><span class="c">C</span>
+        </div>
+        <p class="lead">Com a bênção de Deus e a alegria de nossas famílias,</p>
+        <h2 class="couple-title" style="font-size:2.7rem;margin:8px 0;">Lívia &amp; César</h2>
+        <p class="lead">convidam você para a celebração do seu casamento religioso.</p>
+
+        <div class="divider"></div>
+
+        <p class="event-title">02 de Abril de 2027</p>
+        <p class="event-meta">Sexta-feira • às 19:00h</p>
+
+        <p class="event-title" style="margin-top:14px;">Paróquia Imaculada Conceição</p>
+        <p class="event-meta">Taguatinga (M Norte) • Brasília - DF</p>
+
+        <div class="countdown" aria-label="Contagem regressiva">
+          <div class="cd-box"><div id="cdDays" class="cd-num">--</div><div class="cd-label">Dias</div></div>
+          <div class="cd-box"><div id="cdHours" class="cd-num">--</div><div class="cd-label">Horas</div></div>
+          <div class="cd-box"><div id="cdMins" class="cd-num">--</div><div class="cd-label">Min</div></div>
+          <div class="cd-box"><div id="cdSecs" class="cd-num">--</div><div class="cd-label">Seg</div></div>
+        </div>
+
+        <div class="actions">
+          <a
+            class="btn btn-outline"
+            href="https://www.google.com/maps/search/?api=1&query=Par%C3%B3quia+Imaculada+Concei%C3%A7%C3%A3o+Taguatinga+M+Norte+DF"
+            target="_blank"
+            rel="noopener"
+          >Como chegar</a>
+          <button id="calBtn" class="btn btn-terracota" type="button">Salvar na agenda</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="event-title" style="margin-top:0;">Confirme sua presença</p>
+        <p class="event-meta" style="color:var(--muted);">Sua confirmação nos ajuda a preparar tudo com muito carinho.</p>
+
+        <form id="rsvpForm">
+          <div>
+            <label for="nome">Nome completo *</label>
+            <input id="nome" name="nome" type="text" required placeholder="Ex.: Maria Oliveira" />
+          </div>
+
+          <div>
+            <label for="presenca">Você poderá comparecer? *</label>
+            <select id="presenca" name="presenca" required>
+              <option value="Confirmado">Sim, com certeza!</option>
+              <option value="Não poderá ir">Infelizmente não poderei ir</option>
+            </select>
+          </div>
+
+          <div class="row-2" id="guestsRow">
+            <div>
+              <label for="adultos">Adultos</label>
+              <input id="adultos" name="adultos" type="number" min="1" max="15" value="1" />
+            </div>
+            <div>
+              <label for="criancas">Crianças</label>
+              <input id="criancas" name="criancas" type="number" min="0" max="10" value="0" />
+            </div>
+          </div>
+
+          <div>
+            <label for="telefone">WhatsApp (opcional)</label>
+            <input id="telefone" name="telefone" type="tel" placeholder="(61) 99999-9999" />
+          </div>
+
+          <div>
+            <label for="recado">Deixe uma mensagem para nós (opcional)</label>
+            <textarea id="recado" name="recado" rows="3" placeholder="Escreva um recado especial para Lívia &amp; César"></textarea>
+          </div>
+
+          <button id="submitBtn" class="btn btn-primary" type="submit" style="width:100%;margin-top:4px;">
+            Enviar confirmação
+          </button>
+        </form>
+
+        <div id="statusMsg" class="status" role="status"></div>
+      </article>
+
+      <footer>Com carinho, Lívia &amp; César • 02.04.2027</footer>
+    </section>
+  </main>
+
+  <script>
+    // Cole aqui a URL do App da Web do seu Google Apps Script (implantado com acesso "Qualquer pessoa")
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3mxgsPe6ZXyxF8-EEa_ySZWUgIEvIzAX48PNPQ10giNXdQFEgGAXhKBKX5hqCtIm_0g/exec';
+
+    const envelope = document.getElementById('envelope');
+    const invite = document.getElementById('invite');
+    document.getElementById('openBtn').addEventListener('click', () => {
+      envelope.style.display = 'none';
+      invite.classList.add('show');
+    });
+
+    // Contagem regressiva para 02/04/2027 às 19:00 (horário de Brasília)
+    const targetDate = new Date('2027-04-02T19:00:00-03:00').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      document.getElementById('cdDays').textContent = days;
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Gerar arquivo .ics para salvar na agenda
+    document.getElementById('calBtn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Livia e Cesar//Casamento//PT',
+        'BEGIN:VEVENT',
+        'DTSTART:20270402T220000Z',
+        'DTEND:20270403T010000Z',
+        'SUMMARY:Casamento Religioso — Lívia & César',
+        'LOCATION:Paróquia Imaculada Conceição - Taguatinga (M Norte), Brasília - DF',
+        'DESCRIPTION:Celebração do casamento religioso de Lívia & César.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'casamento-livia-e-cesar.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Ocultar quantidade de acompanhantes se não puder ir
+    const presencaEl = document.getElementById('presenca');
+    const guestsRow = document.getElementById('guestsRow');
+    presencaEl.addEventListener('change', () => {
+      guestsRow.style.display = presencaEl.value === 'Confirmado' ? 'grid' : 'none';
+    });
+
+    // Envio do RSVP
+    const form = document.getElementById('rsvpForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusMsg.className = 'status';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+
+      const isGoing = presencaEl.value === 'Confirmado';
+      const payload = {
+        nome: form.nome.value.trim(),
+        presenca: presencaEl.value,
+        adultos: isGoing ? Number(form.adultos.value || 1) : 0,
+        criancas: isGoing ? Number(form.criancas.value || 0) : 0,
+        telefone: form.telefone.value.trim(),
+        recado: form.recado.value.trim()
+      };
+
+      try {
+        if (!SCRIPT_URL) {
+          statusMsg.textContent = 'Confirmação registrada em modo de teste! Cole a URL do Apps Script em SCRIPT_URL para salvar na planilha.';
+          statusMsg.classList.add('ok');
+          form.reset();
+          guestsRow.style.display = 'grid';
+          return;
+        }
+
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        statusMsg.textContent = isGoing
+          ? 'Presença confirmada! Mal podemos esperar para celebrar com você.'
+          : 'Obrigado por avisar! Sentiremos sua falta nesse dia especial.';
+        statusMsg.classList.add('ok');
+        form.reset();
+        guestsRow.style.display = 'grid';
+      } catch (err) {
+        statusMsg.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
+        statusMsg.classList.add('err');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar confirmação';
+      }
+    });
+  </script>
+</body>
+</html>
