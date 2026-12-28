@@ -222,9 +222,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
     }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-fill { background: var(--emerald); color: #fff; }
-    .btn-line { background: rgba(255, 255, 255, 0.78); color: var(--emerald); }
+    .btn-line { background: rgba(255, 255, 255, 0.82); color: var(--emerald); }
     .btn-terra { background: var(--terracota); border-color: var(--terracota); color: #fff; }
 
     /* RASPADINHA */
@@ -266,9 +268,9 @@
     .frame img { width: 100%; height: 100%; object-fit: cover; }
     .placeholder-txt { font-size: 0.76rem; color: var(--muted); text-align: center; }
 
-    /* RSVP */
+    /* RSVP INDIVIDUAL POR GRUPO */
     form { display: flex; flex-direction: column; gap: 11px; margin-top: 16px; text-align: left; }
-    input, select, textarea {
+    input, textarea {
       width: 100%;
       padding: 12px 13px;
       border: 1px solid #d5c8b4;
@@ -278,8 +280,76 @@
       font-size: 0.92rem;
       color: var(--ink);
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .guest-hint { font-size: 0.82rem; color: var(--emerald); min-height: 18px; }
+    .lookup-row { display: flex; gap: 8px; }
+    .lookup-row input { flex: 1; }
+    .lookup-row .btn { white-space: nowrap; padding: 12px 14px; }
+
+    .members-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(199, 162, 96, 0.55);
+    }
+    .members-box.active { display: flex; }
+    .members-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid rgba(199, 162, 96, 0.3);
+      padding-bottom: 8px;
+    }
+    .members-header strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--emerald);
+    }
+    .members-header span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .member-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 4px;
+      background: #fcf9f3;
+      border: 1px solid rgba(199, 162, 96, 0.25);
+      cursor: pointer;
+    }
+    .member-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .member-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+    .member-name { font-size: 0.92rem; font-weight: 500; color: var(--ink); }
+    .member-badge {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .member-badge.yes { background: rgba(29, 87, 64, 0.14); color: var(--emerald); }
+    .member-badge.no { background: rgba(164, 74, 46, 0.14); color: var(--terracota); }
+
+    .summary-line {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
     .notice { margin-top: 10px; font-size: 0.86rem; padding: 10px; border-radius: 4px; display: none; }
     .notice.ok { display: block; background: rgba(29, 87, 64, 0.12); color: var(--emerald); }
     .notice.err { display: block; background: rgba(164, 74, 46, 0.12); color: var(--terracota); }
@@ -390,24 +460,30 @@
         </div>
       </section>
 
-      <!-- RSVP -->
+      <!-- RSVP INDIVIDUAL POR GRUPO -->
       <section class="sheet landscape" id="rsvp">
         <p class="eyebrow">Confirmação de presença</p>
-        <h2 class="serif-title">Confirme sua presença</h2>
+        <h2 class="serif-title">Confirme seu grupo</h2>
+        <p class="copy">Digite o nome de um integrante para localizar o grupo e confirmar cada pessoa individualmente.</p>
+
         <form id="rsvpForm">
-          <input id="nome" type="text" required placeholder="Seu nome ou família (ex.: Elaine + Kiko)" />
-          <div id="guestHint" class="guest-hint"></div>
-          <select id="presenca" required>
-            <option value="Confirmado">Sim, estarei na cerimônia</option>
-            <option value="Não poderá ir">Não poderei comparecer</option>
-          </select>
-          <div class="grid-2" id="guestsBox">
-            <input id="adultos" type="number" min="1" max="15" value="1" placeholder="Adultos" />
-            <input id="criancas" type="number" min="0" max="10" value="0" placeholder="Crianças" />
+          <div class="lookup-row">
+            <input id="nome" type="text" required placeholder="Ex.: Juliana" />
+            <button id="lookupBtn" class="btn btn-line" type="button">Buscar</button>
           </div>
+
+          <div id="membersBox" class="members-box" aria-live="polite">
+            <div class="members-header">
+              <strong id="groupTitle">Grupo</strong>
+              <span id="groupCount">0 confirmados</span>
+            </div>
+            <div id="membersList"></div>
+            <p class="summary-line">Marque quem vai comparecer e deixe desmarcado quem não puder ir.</p>
+          </div>
+
           <input id="telefone" type="tel" placeholder="WhatsApp (opcional)" />
           <textarea id="recado" rows="2" placeholder="Mural de recados para o casal"></textarea>
-          <button id="submitBtn" class="btn btn-fill" type="submit">Confirmar presença</button>
+          <button id="submitBtn" class="btn btn-fill" type="submit">Confirmar seleção</button>
         </form>
         <div id="rsvpNotice" class="notice"></div>
       </section>
@@ -460,11 +536,9 @@
 
   <script>
     // Cole aqui a URL /exec do seu Google Apps Script
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6QZmjt9_vpy5p2w2XmDSq5cc5n1K1RXm2uyGSOMNiOkwtgWkZ5oSnxK362VHvzw4lhg/exec';
-    // Opcional: preencha sua chave Pix para copiar ao escolher um presente
+    const SCRIPT_URL = '';
     const PIX_KEY = '';
 
-    // Fallback seguro para fotos ausentes em ./assets/
     [
       ['foto1', 'assets/casal-1.jpg'],
       ['foto2', 'assets/casal-2.jpg'],
@@ -540,53 +614,159 @@
       c.addEventListener('pointermove', (e) => { if (active) clearAt(e.clientX, e.clientY); });
     }
 
-    const presenca = document.getElementById('presenca');
-    const guestsBox = document.getElementById('guestsBox');
-    const guestHint = document.getElementById('guestHint');
-    const adultosInput = document.getElementById('adultos');
+    const nomeInput = document.getElementById('nome');
+    const lookupBtn = document.getElementById('lookupBtn');
+    const membersBox = document.getElementById('membersBox');
+    const membersList = document.getElementById('membersList');
+    const groupTitle = document.getElementById('groupTitle');
+    const groupCount = document.getElementById('groupCount');
+    const notice = document.getElementById('rsvpNotice');
 
-    presenca.addEventListener('change', () => {
-      guestsBox.style.display = presenca.value === 'Confirmado' ? 'grid' : 'none';
-    });
+    let currentGroup = null;
+    let currentMembers = [];
+
+    function extractMembersFromGroup(grupoLabel, totalGrupo) {
+      const cleaned = String(grupoLabel || '')
+        .replace(/\*\*/g, '')
+        .replace(/\?/g, '')
+        .trim();
+
+      const parts = cleaned
+        .split(/\s*\+\s*|\s+\be\b\s+(?!fam[ií]lia)/i)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      if (parts.length > 1) {
+        return parts.map((name, idx) => ({ name, confirmed: idx === 0 }));
+      }
+
+      const count = Math.max(1, Number(totalGrupo || 1));
+      if (count === 1) {
+        return [{ name: cleaned, confirmed: true }];
+      }
+      return Array.from({ length: count }, (_, idx) => ({
+        name: idx === 0 ? cleaned : `${cleaned} (Acompanhante ${idx})`,
+        confirmed: idx === 0
+      }));
+    }
+
+    function updateCounter() {
+      const total = currentMembers.length;
+      const checked = currentMembers.filter(m => m.confirmed).length;
+      groupCount.textContent = `${checked} de ${total} confirmados`;
+    }
+
+    function renderMembers(grupoLabel, totalGrupo) {
+      currentMembers = extractMembersFromGroup(grupoLabel, totalGrupo);
+      groupTitle.textContent = grupoLabel;
+      membersList.innerHTML = '';
+
+      currentMembers.forEach((member, idx) => {
+        const label = document.createElement('label');
+        label.className = 'member-item';
+
+        const left = document.createElement('div');
+        left.className = 'member-left';
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = member.confirmed;
+        cb.addEventListener('change', () => {
+          currentMembers[idx].confirmed = cb.checked;
+          badge.textContent = cb.checked ? 'Vai' : 'Não vai';
+          badge.className = `member-badge ${cb.checked ? 'yes' : 'no'}`;
+          updateCounter();
+        });
+
+        const spanName = document.createElement('span');
+        spanName.className = 'member-name';
+        spanName.textContent = member.name;
+
+        const badge = document.createElement('span');
+        badge.className = `member-badge ${member.confirmed ? 'yes' : 'no'}`;
+        badge.textContent = member.confirmed ? 'Vai' : 'Não vai';
+
+        left.append(cb, spanName);
+        label.append(left, badge);
+        membersList.appendChild(label);
+      });
+
+      membersBox.classList.add('active');
+      updateCounter();
+    }
 
     function checkGuestJsonp_(nome) {
       return new Promise((resolve) => {
         const cbName = 'rsvpCb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
         const script = document.createElement('script');
-        const timer = setTimeout(() => {
-          cleanup();
-          resolve(null);
-        }, 5000);
+        const timer = setTimeout(() => { cleanup(); resolve(null); }, 5000);
 
         function cleanup() {
           clearTimeout(timer);
           delete window[cbName];
           script.remove();
         }
-
-        window[cbName] = (data) => {
-          cleanup();
-          resolve(data || null);
-        };
-
+        window[cbName] = (data) => { cleanup(); resolve(data || null); };
         script.src = `${SCRIPT_URL}?action=check&nome=${encodeURIComponent(nome)}&callback=${cbName}`;
-        script.onerror = () => {
-          cleanup();
-          resolve(null);
-        };
+        script.onerror = () => { cleanup(); resolve(null); };
         document.body.appendChild(script);
       });
     }
 
+    async function loadGroupForCurrentName() {
+      notice.className = 'notice';
+      const nome = nomeInput.value.trim();
+      if (!nome) return false;
+
+      if (!SCRIPT_URL || !SCRIPT_URL.includes('/exec')) {
+        notice.textContent = 'Modo teste: adicione a URL /exec do Google Apps Script em SCRIPT_URL.';
+        notice.classList.add('ok');
+        return false;
+      }
+
+      lookupBtn.disabled = true;
+      try {
+        const checkData = await checkGuestJsonp_(nome);
+        if (!checkData || checkData.ok === false) {
+          notice.textContent = (checkData && checkData.error)
+            ? `Erro na validação: ${checkData.error}`
+            : 'Não foi possível consultar a lista agora.';
+          notice.classList.add('err');
+          membersBox.classList.remove('active');
+          currentGroup = null;
+          return false;
+        }
+        if (!checkData.found) {
+          notice.textContent = 'Esse nome não consta na lista de convidados aprovados.';
+          notice.classList.add('err');
+          membersBox.classList.remove('active');
+          currentGroup = null;
+          return false;
+        }
+
+        currentGroup = {
+          grupo: checkData.grupo || nome,
+          totalGrupo: Number(checkData.totalGrupo || 1)
+        };
+        renderMembers(currentGroup.grupo, currentGroup.totalGrupo);
+        return true;
+      } finally {
+        lookupBtn.disabled = false;
+      }
+    }
+
+    lookupBtn.addEventListener('click', loadGroupForCurrentName);
+    nomeInput.addEventListener('change', () => {
+      currentGroup = null;
+      membersBox.classList.remove('active');
+      loadGroupForCurrentName();
+    });
+
     document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const notice = document.getElementById('rsvpNotice');
-      const submitBtn = document.getElementById('submitBtn');
       notice.className = 'notice';
-      guestHint.textContent = '';
-
-      const nome = document.getElementById('nome').value.trim();
-      const going = presenca.value === 'Confirmado';
+      const submitBtn = document.getElementById('submitBtn');
+      const nome = nomeInput.value.trim();
 
       if (!SCRIPT_URL || !SCRIPT_URL.includes('/exec')) {
         notice.textContent = 'Modo teste: adicione a URL /exec do Google Apps Script em SCRIPT_URL.';
@@ -596,32 +776,23 @@
 
       submitBtn.disabled = true;
       try {
-        const checkData = await checkGuestJsonp_(nome);
-        if (!checkData || checkData.ok === false) {
-          notice.textContent = (checkData && checkData.error)
-            ? `Erro na validação: ${checkData.error}`
-            : 'Não foi possível validar a lista agora. Confira a implantação (Nova versão / Qualquer pessoa) e o SCRIPT_URL.';
-          notice.classList.add('err');
-          return;
+        if (!currentGroup) {
+          const ok = await loadGroupForCurrentName();
+          if (!ok || !currentGroup) return;
         }
 
-        if (!checkData.found) {
-          notice.textContent = 'Esse nome não consta na lista de convidados aprovados. Confira a grafia ou fale com os noivos.';
-          notice.classList.add('err');
-          return;
-        }
+        const confirmados = currentMembers.filter(m => m.confirmed).map(m => m.name);
+        const ausentes = currentMembers.filter(m => !m.confirmed).map(m => m.name);
+        const presenca = confirmados.length > 0 ? 'Confirmado' : 'Não poderá ir';
 
-        const grupoOficial = checkData.grupo || nome;
-        const maxGrupo = Number(checkData.totalGrupo || 15);
-        guestHint.textContent = `Grupo encontrado: ${grupoOficial} (limite: ${maxGrupo})`;
-
-        const adultosVal = going ? Math.min(Number(adultosInput.value || 1), maxGrupo) : 0;
         const payload = {
           nome,
-          grupo: grupoOficial,
-          presenca: presenca.value,
-          adultos: adultosVal,
-          criancas: going ? Number(document.getElementById('criancas').value || 0) : 0,
+          grupo: currentGroup.grupo,
+          presenca,
+          totalConfirmados: confirmados.length,
+          confirmados: confirmados.join(', '),
+          ausentes: ausentes.join(', '),
+          integrantes: currentMembers,
           telefone: document.getElementById('telefone').value.trim(),
           recado: document.getElementById('recado').value.trim()
         };
@@ -633,12 +804,16 @@
           body: JSON.stringify(payload)
         });
 
-        notice.textContent = `Presença enviada para ${grupoOficial}. Confira a aba RSVP na planilha.`;
+        notice.textContent = confirmados.length > 0
+          ? `Confirmados (${confirmados.length}): ${confirmados.join(', ')}.`
+          : `Ausência registrada para o grupo ${currentGroup.grupo}.`;
         notice.classList.add('ok');
         e.target.reset();
-        guestsBox.style.display = 'grid';
+        currentGroup = null;
+        currentMembers = [];
+        membersBox.classList.remove('active');
       } catch (err) {
-        notice.textContent = `Erro ao validar ou enviar: ${err && err.message ? err.message : 'verifique o SCRIPT_URL'}.`;
+        notice.textContent = `Erro ao enviar: ${err && err.message ? err.message : 'verifique o SCRIPT_URL'}.`;
         notice.classList.add('err');
       } finally {
         submitBtn.disabled = false;
