@@ -11,14 +11,13 @@
     :root {
       --bg: #e9e2d6;
       --paper: #f7f3eb;
-      --paper-deep: #ece3d3;
       --ink: #2b2623;
       --muted: #6c6259;
       --gold: #c7a260;
       --gold-deep: #987336;
       --terracota: #a44a2e;
       --emerald: #1d5740;
-      --shadow: 0 24px 60px rgba(34, 28, 22, 0.16);
+      --shadow: 0 24px 60px rgba(34, 28, 22, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,7 +45,7 @@
       overflow-x: hidden;
     }
 
-    /* ENVELOPE INICIAL (ALTO-RELEVO + SELO + FITA) */
+    /* ABERTURA COM ENVELOPE EM RELEVO E SELO L&C */
     .gate {
       position: fixed;
       inset: 0;
@@ -54,123 +53,126 @@
       width: 100%;
       max-width: 440px;
       z-index: 40;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(255,255,255,0.7), rgba(236,227,211,0.95)),
-        var(--paper);
+      background: #efe8dc;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1400px;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
+      padding: 18px;
+      transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
     }
-    .gate.done { opacity: 0; visibility: hidden; pointer-events: none; }
-
-    .relief-bg {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(ellipse at 50% 22%, rgba(29,87,64,0.08), transparent 55%),
-        radial-gradient(ellipse at 50% 82%, rgba(164,74,46,0.09), transparent 55%),
-        repeating-radial-gradient(circle at 50% 50%, rgba(152,115,54,0.06) 0 2px, transparent 2px 18px);
+    .gate.opening {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
     }
-
-    .flap {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 55%;
-      background: linear-gradient(180deg, #faf6ef 0%, #e7dcc8 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 86%);
-      border-bottom: 1px solid rgba(199,162,96,0.45);
-      transform-origin: top center;
-      transition: transform 1s cubic-bezier(.22,1,.36,1);
-      z-index: 2;
-    }
-
-    .bow-band {
-      position: absolute;
-      top: 47%; left: -8%; right: -8%;
-      height: 52px;
-      background: linear-gradient(90deg, #9d7738, #f2d9a2 25%, #c59d56 50%, #f2d9a2 75%, #8c672c);
-      box-shadow: 0 10px 24px rgba(40,28,12,0.22);
-      transform: rotate(-1.2deg);
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.8s ease, opacity 0.6s ease;
-    }
-    .bow-knot {
-      width: 84px; height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #f5dfa9, #b2873e);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
-      border: 1px solid rgba(255,250,235,0.75);
-    }
-
-    .gate.opening .flap { transform: rotateX(145deg); }
-    .gate.opening .bow-band { opacity: 0; transform: scale(1.25) rotate(-1.2deg); }
-
-    .wax-seal {
+    .gate-card {
       position: relative;
-      z-index: 5;
-      width: 124px; height: 124px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,248,228,0.8);
-      background: radial-gradient(circle at 32% 28%, #efd18e, #b78c43 65%, #7d5b24);
-      box-shadow: 0 18px 36px rgba(58,39,12,0.34), inset 0 2px 8px rgba(255,255,255,0.45);
-      color: #fffaf0;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.25s ease;
-    }
-    .wax-seal:hover { transform: scale(1.05); }
-    .wax-monogram { font-family: 'Cormorant Garamond', serif; font-size: 2.15rem; font-weight: 600; letter-spacing: 2px; }
-    .wax-hint { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.92; margin-top: 2px; }
-
-    .gate-caption {
-      position: absolute;
-      bottom: 44px;
-      z-index: 4;
+      width: 100%;
       text-align: center;
-      padding: 0 24px;
     }
-    .gate-caption p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .gate-img {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      background: #f7f3eb;
+    }
+    .seal-btn {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(152, 115, 54, 0.55);
+      background: radial-gradient(circle at 32% 28%, #fffdf8, #efe4ce 75%, #dec9a0);
+      color: var(--emerald);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(34, 28, 22, 0.24), inset 0 1px 4px rgba(255, 255, 255, 0.85);
+      transition: transform 0.2s ease;
+    }
+    .seal-btn:hover { transform: translate(-50%, -50%) scale(1.05); }
+    .gate-caption {
+      margin-top: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
 
-    /* PÁGINA EDITORIAL CONTÍNUA */
+    /* PÁGINA EDITORIAL */
     .page {
-      padding: 28px 18px 64px;
+      padding: 24px 16px 64px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
     }
 
     .sheet {
-      background: #fcf9f3;
-      border: 1px solid rgba(199,162,96,0.35);
-      border-radius: 6px;
+      background:
+        linear-gradient(rgba(252, 249, 243, 0.88), rgba(252, 249, 243, 0.92)),
+        url('./assets/convite-vertical.jpg') center / cover no-repeat;
+      border: 1px solid rgba(199, 162, 96, 0.38);
+      border-radius: 8px;
       padding: 34px 22px;
       text-align: center;
-      box-shadow: 0 10px 28px rgba(43,38,35,0.06);
+      box-shadow: 0 10px 28px rgba(43, 38, 35, 0.07);
       position: relative;
+    }
+    .sheet.landscape {
+      background:
+        linear-gradient(rgba(252, 249, 243, 0.90), rgba(252, 249, 243, 0.94)),
+        url('./assets/moldura-horizontal.jpg') center / cover no-repeat;
     }
     .sheet::before {
       content: "";
       position: absolute;
       inset: 9px;
-      border: 1px solid rgba(199,162,96,0.25);
+      border: 1px solid rgba(199, 162, 96, 0.26);
       pointer-events: none;
     }
 
-    .eyebrow { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--emerald); font-weight: 600; }
-    .names { font-family: 'Great Vibes', cursive; font-size: 3.35rem; color: var(--terracota); line-height: 1.05; margin: 8px 0 12px; }
-    .serif-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 500; color: var(--ink); line-height: 1.15; }
-    .serif-italic { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: var(--muted); }
-    .copy { font-size: 0.92rem; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+    .names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.35rem;
+      color: var(--terracota);
+      line-height: 1.05;
+      margin: 8px 0 10px;
+    }
+    .serif-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .serif-italic {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--muted);
+    }
+    .copy {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 8px;
+    }
 
-    /* Contagem estilo editorial */
     .count-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -181,15 +183,33 @@
       border-top: 1px solid var(--gold);
       border-bottom: 1px solid var(--gold);
       padding: 10px 4px;
+      background: rgba(255, 253, 249, 0.72);
     }
-    .count-cell strong { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 600; color: var(--terracota); display: block; line-height: 1; }
-    .count-cell span { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .count-cell strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--terracota);
+      display: block;
+      line-height: 1;
+    }
+    .count-cell span {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
 
-    .actions-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .actions-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
     .btn {
       padding: 12px 14px;
       border-radius: 4px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -201,14 +221,14 @@
       justify-content: center;
     }
     .btn-fill { background: var(--emerald); color: #fff; }
-    .btn-line { background: transparent; color: var(--emerald); }
+    .btn-line { background: rgba(255, 255, 255, 0.78); color: var(--emerald); }
     .btn-terra { background: var(--terracota); border-color: var(--terracota); color: #fff; }
 
-    /* Raspadinha */
+    /* RASPADINHA */
     .scratch-frame {
       margin-top: 16px;
       position: relative;
-      height: 210px;
+      height: 205px;
       border-radius: 6px;
       overflow: hidden;
       border: 1px solid var(--gold);
@@ -221,7 +241,7 @@
     }
     .scratch-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 
-    /* Ensaio em colagens */
+    /* ENSAIO */
     .collage {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -232,8 +252,8 @@
     .frame {
       background: #fff;
       padding: 6px;
-      border: 1px solid rgba(199,162,96,0.35);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      border: 1px solid rgba(199, 162, 96, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
       aspect-ratio: 4/3;
       display: flex;
       align-items: center;
@@ -241,7 +261,7 @@
       overflow: hidden;
     }
     .frame img { width: 100%; height: 100%; object-fit: cover; }
-    .placeholder-txt { font-size: 0.78rem; color: var(--muted); text-align: center; }
+    .placeholder-txt { font-size: 0.76rem; color: var(--muted); text-align: center; }
 
     /* RSVP */
     form { display: flex; flex-direction: column; gap: 11px; margin-top: 16px; text-align: left; }
@@ -249,7 +269,7 @@
       width: 100%;
       padding: 12px 13px;
       border: 1px solid #d5c8b4;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.94);
       border-radius: 4px;
       font-family: inherit;
       font-size: 0.92rem;
@@ -257,14 +277,14 @@
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .notice { margin-top: 10px; font-size: 0.86rem; padding: 10px; border-radius: 4px; display: none; }
-    .notice.ok { display: block; background: rgba(29,87,64,0.12); color: var(--emerald); }
-    .notice.err { display: block; background: rgba(164,74,46,0.12); color: var(--terracota); }
+    .notice.ok { display: block; background: rgba(29, 87, 64, 0.12); color: var(--emerald); }
+    .notice.err { display: block; background: rgba(164, 74, 46, 0.12); color: var(--terracota); }
 
-    /* Lista de presentes (presente ou dinheiro) */
+    /* PRESENTES */
     .gift-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; text-align: left; }
     .gift {
-      border: 1px solid rgba(199,162,96,0.35);
-      background: #fff;
+      border: 1px solid rgba(199, 162, 96, 0.35);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 4px;
       padding: 12px;
       display: flex;
@@ -278,7 +298,8 @@
 
     /* QR */
     .qr-wrap {
-      width: 170px; height: 170px;
+      width: 170px;
+      height: 170px;
       margin: 16px auto 12px;
       padding: 10px;
       background: #fff;
@@ -289,19 +310,17 @@
 </head>
 <body>
   <div class="app">
-    <!-- ABERTURA ESTILO VÍDEO -->
+    <!-- ABERTURA -->
     <div id="gate" class="gate">
-      <div class="relief-bg"></div>
-      <div class="flap"></div>
-      <div class="bow-band"><div class="bow-knot"></div></div>
-
-      <button id="sealBtn" class="wax-seal" type="button" aria-label="Abrir convite">
-        <span class="wax-monogram">L&amp;C</span>
-        <span class="wax-hint">Abrir selo</span>
-      </button>
-
-      <div class="gate-caption">
-        <p>Lívia &amp; César • 02.04.2027</p>
+      <div class="gate-card">
+        <img
+          class="gate-img"
+          src="./assets/envelope-laco.jpg"
+          alt="Envelope com laço dourado e relevo floral"
+          onerror="this.style.display='none'"
+        />
+        <button id="sealBtn" class="seal-btn" type="button" aria-label="Abrir convite">L&amp;C</button>
+        <p class="gate-caption">Toque no selo para abrir • Lívia &amp; César</p>
       </div>
     </div>
 
@@ -320,17 +339,21 @@
         </div>
 
         <p class="serif-title" style="font-size:1.35rem;">Sexta-feira, 02 de abril de 2027 • 19h</p>
-        <p class="copy">Paróquia Imaculada Conceição<br/>Taguatinga (M Norte) • Brasília - DF</p>
+        <p class="copy">Paróquia Imaculada Conceição<br />Taguatinga (M Norte) • Brasília - DF</p>
 
         <div class="actions-2">
-          <a class="btn btn-line" target="_blank" rel="noopener"
-             href="https://www.google.com/maps/search/?api=1&query=Par%C3%B3quia+Imaculada+Concei%C3%A7%C3%A3o+Taguatinga+M+Norte+DF">Ver no mapa</a>
+          <a
+            class="btn btn-line"
+            target="_blank"
+            rel="noopener"
+            href="https://www.google.com/maps/search/?api=1&query=Par%C3%B3quia+Imaculada+Concei%C3%A7%C3%A3o+Taguatinga+M+Norte+DF"
+          >Ver no mapa</a>
           <button id="saveCal" class="btn btn-terra" type="button">Agenda</button>
         </div>
       </section>
 
       <!-- RASPADINHA -->
-      <section class="sheet">
+      <section class="sheet landscape">
         <p class="eyebrow">Raspe e descubra</p>
         <h2 class="serif-title">Raspadinha surpresa</h2>
         <div class="scratch-frame">
@@ -361,7 +384,7 @@
       </section>
 
       <!-- RSVP -->
-      <section class="sheet" id="rsvp">
+      <section class="sheet landscape" id="rsvp">
         <p class="eyebrow">Confirmação de presença</p>
         <h2 class="serif-title">Confirme sua presença</h2>
         <form id="rsvpForm">
@@ -407,31 +430,34 @@
       </section>
 
       <!-- QR CODE ÁLBUM -->
-      <section class="sheet">
+      <section class="sheet landscape">
         <p class="eyebrow">Escaneie na festa</p>
         <h2 class="serif-title">Álbum de memórias</h2>
         <p class="copy">Envie e acompanhe as fotos tiradas pelos convidados.</p>
         <div class="qr-wrap">
-          <img alt="QR Code do álbum"
-               src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https%3A%2F%2Fsites.google.com%2Fview%2Flviacsarlbumenviodememrias%2Ffull-page-embed" />
+          <img
+            alt="QR Code do álbum"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https%3A%2F%2Fsites.google.com%2Fview%2Flviacsarlbumenviodememrias%2Ffull-page-embed"
+          />
         </div>
-        <a class="btn btn-fill" target="_blank" rel="noopener"
-           href="https://sites.google.com/view/lviacsarlbumenviodememrias/full-page-embed">Abrir galeria</a>
+        <a
+          class="btn btn-fill"
+          target="_blank"
+          rel="noopener"
+          href="https://sites.google.com/view/lviacsarlbumenviodememrias/full-page-embed"
+        >Abrir galeria</a>
       </section>
     </main>
   </div>
 
   <script>
-    // Cole aqui a URL /exec do Google Apps Script
+    // Cole aqui a URL /exec do seu Google Apps Script
     const SCRIPT_URL = '';
 
     const gate = document.getElementById('gate');
     document.getElementById('sealBtn').addEventListener('click', () => {
       gate.classList.add('opening');
-      setTimeout(() => {
-        gate.classList.add('done');
-        setupScratch();
-      }, 780);
+      setupScratch();
     });
 
     const weddingTs = new Date('2027-04-02T19:00:00-03:00').getTime();
@@ -445,11 +471,11 @@
 
     document.getElementById('saveCal').addEventListener('click', () => {
       const ics = [
-        'BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',
-        'DTSTART:20270402T220000Z','DTEND:20270403T010000Z',
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+        'DTSTART:20270402T220000Z', 'DTEND:20270403T010000Z',
         'SUMMARY:Casamento Religioso — Lívia & César',
         'LOCATION:Paróquia Imaculada Conceição - Taguatinga (M Norte), DF',
-        'END:VEVENT','END:VCALENDAR'
+        'END:VEVENT', 'END:VCALENDAR'
       ].join('\r\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
@@ -484,9 +510,9 @@
         ctx.arc(x - r.left, y - r.top, 26, 0, Math.PI * 2);
         ctx.fill();
       };
-      c.addEventListener('pointerdown', e => { active = true; clearAt(e.clientX, e.clientY); });
+      c.addEventListener('pointerdown', (e) => { active = true; clearAt(e.clientX, e.clientY); });
       window.addEventListener('pointerup', () => { active = false; });
-      c.addEventListener('pointermove', e => { if (active) clearAt(e.clientX, e.clientY); });
+      c.addEventListener('pointermove', (e) => { if (active) clearAt(e.clientX, e.clientY); });
     }
 
     const presenca = document.getElementById('presenca');
@@ -522,6 +548,7 @@
           : 'Modo teste: adicione a URL /exec do Apps Script em SCRIPT_URL.';
         notice.classList.add('ok');
         e.target.reset();
+        guestsBox.style.display = 'grid';
       } catch {
         notice.textContent = 'Não foi possível enviar agora.';
         notice.classList.add('err');
