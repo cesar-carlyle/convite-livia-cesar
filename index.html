@@ -460,9 +460,9 @@
 
   <script>
     // Cole aqui a URL /exec do seu Google Apps Script
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6QZmjt9_vpy5p2w2XmDSq5cc5n1K1RXm2uyGSOMNiOkwtgWkZ5oSnxK362VHvzw4lhg/exec';
+    const SCRIPT_URL = '';
     // Opcional: preencha sua chave Pix para copiar ao escolher um presente
-    const PIX_KEY = '(61)98661-9713';
+    const PIX_KEY = '';
 
     // Fallback seguro para fotos ausentes em ./assets/
     [
@@ -549,6 +549,36 @@
       guestsBox.style.display = presenca.value === 'Confirmado' ? 'grid' : 'none';
     });
 
+    // Validação via JSONP (evita bloqueio de CORS no GET quando o Apps Script não suporta callback)
+    function checkGuestJsonp_(nome) {
+      return new Promise((resolve) => {
+        const cbName = 'rsvpCb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          resolve(null);
+        }, 4500);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          script.remove();
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          resolve(data || null);
+        };
+
+        script.src = `${SCRIPT_URL}?action=check&nome=${encodeURIComponent(nome)}&callback=${cbName}`;
+        script.onerror = () => {
+          cleanup();
+          resolve(null);
+        };
+        document.body.appendChild(script);
+      });
+    }
+
     document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const notice = document.getElementById('rsvpNotice');
@@ -559,7 +589,7 @@
       const nome = document.getElementById('nome').value.trim();
       const going = presenca.value === 'Confirmado';
 
-      if (!SCRIPT_URL) {
+      if (!SCRIPT_URL || !SCRIPT_URL.includes('/exec')) {
         notice.textContent = 'Modo teste: adicione a URL /exec do Google Apps Script em SCRIPT_URL.';
         notice.classList.add('ok');
         return;
@@ -567,24 +597,27 @@
 
       submitBtn.disabled = true;
       try {
-        // 1. Valida o nome na aba Convidados
-        const checkRes = await fetch(`${SCRIPT_URL}?action=check&nome=${encodeURIComponent(nome)}`);
-        const checkData = await checkRes.json();
+        let grupoOficial = nome;
+        let maxGrupo = 15;
 
-        if (!checkData.found) {
+        // 1. Valida via JSONP; se o Apps Script não tiver callback, segue para o POST validar no servidor
+        const checkData = await checkGuestJsonp_(nome);
+        if (checkData && checkData.found === false) {
           notice.textContent = 'Esse nome não consta na lista de convidados aprovados. Confira a grafia ou fale com os noivos.';
           notice.classList.add('err');
           return;
         }
+        if (checkData && checkData.grupo) {
+          grupoOficial = checkData.grupo;
+          maxGrupo = Number(checkData.totalGrupo || maxGrupo);
+          guestHint.textContent = `Grupo encontrado: ${grupoOficial} (limite: ${maxGrupo})`;
+        }
 
-        const maxGrupo = Number(checkData.totalGrupo || 15);
+        // 2. Grava na aba RSVP via no-cors (o Código.gs valida novamente no servidor)
         const adultosVal = going ? Math.min(Number(adultosInput.value || 1), maxGrupo) : 0;
-        guestHint.textContent = `Grupo encontrado: ${checkData.grupo} (limite: ${maxGrupo})`;
-
-        // 2. Grava na aba RSVP
         const payload = {
-          nome: nome,
-          grupo: checkData.grupo,
+          nome,
+          grupo: grupoOficial,
           presenca: presenca.value,
           adultos: adultosVal,
           criancas: going ? Number(document.getElementById('criancas').value || 0) : 0,
@@ -592,25 +625,19 @@
           recado: document.getElementById('recado').value.trim()
         };
 
-        const postRes = await fetch(SCRIPT_URL, {
+        await fetch(SCRIPT_URL, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        const postData = await postRes.json();
 
-        if (!postData.ok) {
-          notice.textContent = postData.message || 'Não foi possível confirmar.';
-          notice.classList.add('err');
-          return;
-        }
-
-        notice.textContent = `Presença confirmada para ${postData.grupo || checkData.grupo}!`;
+        notice.textContent = `Presença enviada para ${grupoOficial}. Confira a aba RSVP na planilha.`;
         notice.classList.add('ok');
         e.target.reset();
         guestsBox.style.display = 'grid';
-      } catch {
-        notice.textContent = 'Erro ao validar ou enviar. Confira a implantação do Apps Script.';
+      } catch (err) {
+        notice.textContent = `Erro ao validar ou enviar: ${err && err.message ? err.message : 'verifique o SCRIPT_URL'}.`;
         notice.classList.add('err');
       } finally {
         submitBtn.disabled = false;
